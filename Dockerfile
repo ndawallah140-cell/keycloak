@@ -1,7 +1,8 @@
-FROM quay.io/keycloak/keycloak:latest
+FROM quay.io/keycloak/keycloak:26.0
+
+ENV KEYCLOAK_ADMIN=admin
+ENV KEYCLOAK_ADMIN_PASSWORD=admin
 
 COPY realm-config.json /opt/keycloak/data/import/realm-config.json
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh","start-dev","--http-port","10000","--import-realm"]
-# Enable metrics/health endpoints if needed, though start-dev handles this
-ENV KC_METRICS_ENABLED=true
-ENV KC_HEALTH_ENABLED=true
+
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--http-port=10000", "--import-realm", "--hostname-strict=false", "--hostname-strict-https=false"]
